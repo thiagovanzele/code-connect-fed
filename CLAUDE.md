@@ -11,6 +11,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Git
 
+Trabalhe sempre direto na `main`: não crie branches nem abra pull requests.
+
 Commits seguem [Conventional Commits](https://www.conventionalcommits.org/pt-br/), em português, como no histórico (`chore: cria projeto Angular inicial`):
 
 ```
