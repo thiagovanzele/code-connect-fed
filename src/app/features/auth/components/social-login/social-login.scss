@@ -1,0 +1,15 @@
+:host {
+  display: block;
+}
+
+app-divider {
+  margin-inline: -14px;
+}
+
+div {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 8px;
+}

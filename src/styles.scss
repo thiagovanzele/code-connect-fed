@@ -1,1 +1,40 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --color-background: #00090e;
+  --color-surface: #171d1f;
+  --color-field: #888888;
+  --color-on-field: #171d1f;
+  --color-accent: #81fe88;
+  --color-on-accent: #132e35;
+  --color-text: #e1e1e1;
+  --color-error: #ff8a8a;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+p {
+  margin: 0;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: 'Prompt', sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}

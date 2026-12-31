@@ -1,0 +1,14 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  font-size: 1.125rem;
+}
+
+small {
+  color: var(--color-error);
+  font-size: 0.8125rem;
+}

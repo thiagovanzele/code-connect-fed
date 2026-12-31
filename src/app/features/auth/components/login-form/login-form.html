@@ -1,0 +1,40 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  @let identifierError = errorFor(form.controls.identifier, 'Informe seu email ou usuário.');
+  <app-form-field label="Email ou usuário" fieldId="identifier" [error]="identifierError">
+    <input
+      appInput
+      id="identifier"
+      formControlName="identifier"
+      autocomplete="username"
+      placeholder="usuario123"
+      [invalid]="!!identifierError"
+      [attr.aria-describedby]="identifierError ? 'identifier-error' : null"
+    />
+  </app-form-field>
+
+  @let passwordError = errorFor(form.controls.password, 'Informe sua senha.');
+  <app-form-field label="Senha" fieldId="password" [error]="passwordError">
+    <input
+      appInput
+      id="password"
+      type="password"
+      formControlName="password"
+      autocomplete="current-password"
+      placeholder="******"
+      [invalid]="!!passwordError"
+      [attr.aria-describedby]="passwordError ? 'password-error' : null"
+    />
+  </app-form-field>
+
+  <div class="options">
+    <app-checkbox-field label="Lembrar-me">
+      <input appCheckbox type="checkbox" formControlName="rememberMe" />
+    </app-checkbox-field>
+    <button appTextLink type="button">Esqueci a senha</button>
+  </div>
+
+  <button appButton type="submit">
+    Login
+    <app-icon name="arrow-forward" />
+  </button>
+</form>

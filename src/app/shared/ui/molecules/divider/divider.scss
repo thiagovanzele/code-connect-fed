@@ -1,0 +1,15 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+:host::before,
+:host::after {
+  content: '';
+  flex: 1;
+  min-width: 16px;
+  border-top: 2px solid var(--color-field);
+}

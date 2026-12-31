@@ -1,0 +1,13 @@
+<app-divider>{{ dividerText() }}</app-divider>
+<div>
+  <app-social-button
+    label="Github"
+    iconSrc="assets/login/github.png"
+    (pressed)="providerSelected.emit('github')"
+  />
+  <app-social-button
+    label="Gmail"
+    iconSrc="assets/login/gmail.png"
+    (pressed)="providerSelected.emit('gmail')"
+  />
+</div>

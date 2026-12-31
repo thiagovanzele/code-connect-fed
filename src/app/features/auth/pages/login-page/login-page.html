@@ -1,0 +1,10 @@
+<app-auth-layout title="Login" subtitle="Boas-vindas! Faça seu login." [banner]="banner">
+  <app-login-form (submitted)="login($event)" />
+  <app-social-login dividerText="ou entre com outras contas" />
+  <app-auth-redirect
+    question="Ainda não tem conta?"
+    linkLabel="Crie seu cadastro!"
+    link="/cadastro"
+    icon="assignment"
+  />
+</app-auth-layout>

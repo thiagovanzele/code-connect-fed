@@ -1,0 +1,13 @@
+<main>
+  <picture>
+    <source media="(min-width: 1024px)" [srcset]="banner().desktop" />
+    <source media="(min-width: 640px)" [srcset]="banner().tablet" />
+    <img [src]="banner().mobile" [alt]="banner().alt" />
+  </picture>
+
+  <section>
+    <h1>{{ title() }}</h1>
+    <p>{{ subtitle() }}</p>
+    <ng-content />
+  </section>
+</main>
