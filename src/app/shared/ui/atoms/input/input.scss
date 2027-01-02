@@ -9,6 +9,13 @@
   font-size: 0.9375rem;
 }
 
+:host(textarea) {
+  height: auto;
+  padding-block: 8px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
 :host::placeholder {
   color: var(--color-on-field);
 }

@@ -1,0 +1,78 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="preview">
+    <div class="frame">
+      <app-thumbnail [src]="preview()" alt="Prévia da capa" />
+    </div>
+
+    @let urlError = controlError(form.controls.thumbnailUrl, messages.thumbnailUrl);
+    <app-form-field label="URL da imagem (opcional)" fieldId="thumbnailUrl" [error]="urlError">
+      <input
+        appInput
+        id="thumbnailUrl"
+        type="url"
+        formControlName="thumbnailUrl"
+        placeholder="https://"
+        [invalid]="!!urlError"
+        [attr.aria-describedby]="urlError ? 'thumbnailUrl-error' : null"
+      />
+    </app-form-field>
+  </div>
+
+  <div class="fields">
+    <h1>Novo projeto</h1>
+
+    @let titleError = controlError(form.controls.title, messages.title);
+    <app-form-field label="Nome do projeto" fieldId="title" [error]="titleError">
+      <input
+        appInput
+        id="title"
+        formControlName="title"
+        [invalid]="!!titleError"
+        [attr.aria-describedby]="titleError ? 'title-error' : null"
+      />
+    </app-form-field>
+
+    @let descriptionError = controlError(form.controls.description, messages.description);
+    <app-form-field label="Descrição" fieldId="description" [error]="descriptionError">
+      <textarea
+        appInput
+        id="description"
+        rows="6"
+        formControlName="description"
+        [invalid]="!!descriptionError"
+        [attr.aria-describedby]="descriptionError ? 'description-error' : null"
+      ></textarea>
+    </app-form-field>
+
+    @let codeError = controlError(form.controls.code, messages.code);
+    <app-form-field label="Código (opcional)" fieldId="code" [error]="codeError">
+      <textarea
+        appInput
+        class="code"
+        id="code"
+        rows="6"
+        spellcheck="false"
+        formControlName="code"
+        [invalid]="!!codeError"
+        [attr.aria-describedby]="codeError ? 'code-error' : null"
+      ></textarea>
+    </app-form-field>
+
+    <app-form-field label="Tags" fieldId="tags" [error]="tagsError()">
+      <app-tag-input inputId="tags" [max]="maxTags" [(tags)]="tags" [(draft)]="tagDraft" />
+    </app-form-field>
+
+    @if (error(); as failure) {
+      <app-alert>{{ failure.message }}</app-alert>
+    }
+
+    <div class="actions">
+      <button appButton variant="outline" type="button" (click)="discarded.emit()">
+        Descartar <app-icon name="delete" />
+      </button>
+      <button appButton type="submit" [disabled]="pending()">
+        Publicar <app-icon name="publish" />
+      </button>
+    </div>
+  </div>
+</form>

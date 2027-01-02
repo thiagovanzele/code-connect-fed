@@ -1,0 +1,23 @@
+:host {
+  position: fixed;
+  bottom: 112px;
+  left: 50%;
+  z-index: 20;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: var(--color-text);
+  color: var(--color-on-field);
+  transform: translateX(-50%);
+}
+
+:host(:empty) {
+  padding: 0;
+}
+
+@media (min-width: 1024px) {
+  :host {
+    bottom: 24px;
+  }
+}

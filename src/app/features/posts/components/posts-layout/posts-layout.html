@@ -1,0 +1,32 @@
+<search>
+  <app-search-box
+    [value]="term()"
+    [focusOnInit]="focusSearch"
+    (termChange)="search($event, false)"
+    (submitted)="search($event, true)"
+  />
+
+  <div class="filters">
+    <ul aria-label="Tags">
+      @for (tag of selectedTags(); track tag) {
+        <li>
+          <button appTag selected type="button" aria-pressed="true" (click)="removeTag(tag)">
+            {{ tag }}
+          </button>
+        </li>
+      }
+      @for (tag of suggestedTags(); track tag) {
+        <li>
+          <button appTag type="button" aria-pressed="false" (click)="addTag(tag)">{{ tag }}</button>
+        </li>
+      }
+    </ul>
+    @if (filtering()) {
+      <button class="clear" type="button" (click)="clear()">Limpar tudo</button>
+    }
+  </div>
+</search>
+
+<ng-content />
+
+<app-notice>{{ interactions.notice() }}</app-notice>

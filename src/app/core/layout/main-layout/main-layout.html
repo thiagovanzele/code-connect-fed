@@ -1,0 +1,11 @@
+<header>
+  <a class="logo" routerLink="/feed">
+    <img src="/assets/logo.svg" alt="CodeConnect" width="128" height="40" />
+  </a>
+  <a appButton variant="outline" routerLink="/publicar">Publicar</a>
+  <app-main-menu [authenticated]="sessionStore.isAuthenticated()" (loggedOut)="logout()" />
+</header>
+
+<main>
+  <router-outlet />
+</main>

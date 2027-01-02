@@ -1,0 +1,27 @@
+<app-posts-layout desktopSearch>
+  <section aria-label="Publicações" [attr.aria-busy]="loading()">
+    <app-tabs [options]="tabs()" [current]="sort()" (selected)="selectSort($event)" />
+
+    <div class="grid">
+      @for (post of posts(); track post.id) {
+        <app-post-card
+          [post]="post"
+          (liked)="like(post)"
+          (shared)="share(post)"
+          (commented)="open(post)"
+        />
+      }
+    </div>
+
+    @if (loading()) {
+      <p role="status">Carregando...</p>
+    } @else if (failed()) {
+      <app-alert>Não foi possível carregar os posts.</app-alert>
+      <button appButton variant="outline" type="button" (click)="retry()">Tentar novamente</button>
+    } @else if (!posts().length) {
+      <p role="status">Nenhum post encontrado.</p>
+    } @else if (hasNext()) {
+      <button appButton variant="outline" type="button" (click)="loadMore()">Carregar mais</button>
+    }
+  </section>
+</app-posts-layout>

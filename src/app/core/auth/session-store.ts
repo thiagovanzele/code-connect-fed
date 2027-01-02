@@ -11,6 +11,9 @@ export class SessionStore {
 
   readonly user = computed(() => this.session()?.user ?? null);
 
+  /** Para templates e `computed`, onde `token()` não pode ser chamado: ele pode gravar no signal. */
+  readonly isAuthenticated = computed(() => this.session() !== null);
+
   /** Com `remember`, a sessão sobrevive ao fechamento do navegador. */
   start(session: Session, remember: boolean): void {
     this.clear();

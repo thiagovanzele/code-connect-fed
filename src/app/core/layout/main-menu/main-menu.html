@@ -1,0 +1,25 @@
+<nav aria-label="Menu principal">
+  <a routerLink="/feed" routerLinkActive="active" ariaCurrentWhenActive="page" class="item">
+    <app-icon name="feed" />
+    <span>Feed</span>
+  </a>
+  <button class="item" type="button" disabled title="Em breve">
+    <app-icon name="account-circle" />
+    <span>Perfil</span>
+  </button>
+  <button class="item" type="button" disabled title="Em breve">
+    <app-icon name="info" />
+    <span>Sobre nós</span>
+  </button>
+  @if (authenticated()) {
+    <button class="item" type="button" (click)="loggedOut.emit()">
+      <app-icon name="logout" />
+      <span>Sair</span>
+    </button>
+  } @else {
+    <a class="item" routerLink="/login">
+      <app-icon name="login" />
+      <span>Login</span>
+    </a>
+  }
+</nav>

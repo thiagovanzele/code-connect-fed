@@ -1,0 +1,68 @@
+@let item = post();
+@let inFeed = variant() === 'feed';
+
+<article>
+  <ng-template #cover>
+    <app-thumbnail
+      [src]="item.thumbnailUrl"
+      [alt]="inFeed ? '' : 'Capa de ' + item.title"
+      [lazy]="inFeed"
+    />
+  </ng-template>
+
+  @if (inFeed) {
+    <a class="cover" tabindex="-1" aria-hidden="true" [routerLink]="['/posts', item.id]">
+      <ng-container [ngTemplateOutlet]="cover" />
+    </a>
+  } @else {
+    <div class="cover">
+      <ng-container [ngTemplateOutlet]="cover" />
+    </div>
+  }
+
+  <div class="body">
+    @if (inFeed) {
+      <h2>
+        <a [routerLink]="['/posts', item.id]">{{ item.title }}</a>
+      </h2>
+    } @else {
+      <h1>{{ item.title }}</h1>
+    }
+    <p>{{ item.description }}</p>
+
+    @if (item.tags.length) {
+      <ul>
+        @for (tag of item.tags; track tag) {
+          <li>
+            <span appTag>{{ tag }}</span>
+          </li>
+        }
+      </ul>
+    }
+
+    <footer>
+      <div class="actions">
+        <app-icon-counter
+          icon="code"
+          label="Aprovar"
+          [count]="item.likeCount"
+          [active]="item.likedByMe"
+          (pressed)="liked.emit()"
+        />
+        <app-icon-counter
+          icon="share"
+          label="Compartilhar"
+          [count]="item.shareCount"
+          (pressed)="shared.emit()"
+        />
+        <app-icon-counter
+          icon="chat"
+          label="Comentar"
+          [count]="item.commentCount"
+          (pressed)="commented.emit()"
+        />
+      </div>
+      <app-user-badge [name]="item.author.name" [username]="item.author.username" />
+    </footer>
+  </div>
+</article>

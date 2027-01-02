@@ -1,0 +1,63 @@
+<h2>Comentários</h2>
+
+@if (authenticated()) {
+  <app-comment-form fieldId="comment" (submitted)="send($event)" />
+} @else {
+  <p>
+    <a routerLink="/login" [queryParams]="{ returnUrl: returnUrl() }"> Faça login para comentar </a>
+  </p>
+}
+
+<ng-template #entry let-comment let-rootId="rootId">
+  <div class="entry">
+    <app-user-badge [name]="comment.author.name" [username]="comment.author.username" />
+    <p>{{ comment.content }}</p>
+  </div>
+  @if (authenticated()) {
+    <button class="reply" type="button" (click)="toggleReplyForm(comment.id)">Responder</button>
+    @if (replyingTo() === comment.id) {
+      <app-comment-form
+        [fieldId]="'reply-' + comment.id"
+        [label]="'Responder @' + comment.author.username"
+        [parentId]="rootId"
+        (submitted)="send($event)"
+      />
+    }
+  }
+</ng-template>
+
+<ul class="roots">
+  @for (comment of comments(); track comment.id) {
+    <li>
+      <ng-container
+        [ngTemplateOutlet]="entry"
+        [ngTemplateOutletContext]="{ $implicit: comment, rootId: comment.id }"
+      />
+      @if (comment.replies.length) {
+        @let open = isExpanded(comment.id);
+        <button
+          class="toggle"
+          type="button"
+          [attr.aria-expanded]="open"
+          (click)="toggleReplies(comment.id)"
+        >
+          {{ open ? 'Ocultar respostas' : 'Ver respostas' }}
+        </button>
+        @if (open) {
+          <ul>
+            @for (reply of comment.replies; track reply.id) {
+              <li>
+                <ng-container
+                  [ngTemplateOutlet]="entry"
+                  [ngTemplateOutletContext]="{ $implicit: reply, rootId: comment.id }"
+                />
+              </li>
+            }
+          </ul>
+        }
+      }
+    </li>
+  } @empty {
+    <li>Nenhum comentário ainda.</li>
+  }
+</ul>

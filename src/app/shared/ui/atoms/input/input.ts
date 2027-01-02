@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, input } from '@angular/core';
 
 @Component({
-  selector: 'input[appInput]',
+  selector: 'input[appInput], textarea[appInput]',
   template: '',
   styleUrl: './input.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

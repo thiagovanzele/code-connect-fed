@@ -1,0 +1,25 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--color-text-soft);
+  color: var(--color-on-field);
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
+:host(button) {
+  cursor: pointer;
+}
+
+:host(.selected) {
+  background: var(--color-field);
+}
+
+app-icon {
+  font-size: 0.9375rem;
+}

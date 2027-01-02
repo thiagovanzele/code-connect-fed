@@ -1,0 +1,8 @@
+<app-posts-layout>
+  <app-publish-form
+    [pending]="pending()"
+    [error]="error()"
+    (submitted)="publish($event)"
+    (discarded)="discard()"
+  />
+</app-posts-layout>

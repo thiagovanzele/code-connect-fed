@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 
@@ -10,6 +10,7 @@ import { SocialLogin } from '../../components/social-login/social-login';
 import { AuthBanner } from '../../models/auth-banner';
 import { SignupData } from '../../models/signup-data';
 import { AuthService } from '../../services/auth-service';
+import { toReturnPath } from '../../services/return-url';
 
 @Component({
   selector: 'app-signup-page',
@@ -18,6 +19,9 @@ import { AuthService } from '../../services/auth-service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SignupPage {
+  /** Query param com a tela que pediu o login. */
+  readonly returnUrl = input<string>();
+
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
 
@@ -39,7 +43,13 @@ export class SignupPage {
       .signup(data)
       .pipe(finalize(() => this.pending.set(false)))
       .subscribe({
-        next: (loggedIn) => this.router.navigateByUrl(loggedIn ? '/home' : '/login'),
+        next: (loggedIn) => {
+          if (loggedIn) {
+            this.router.navigateByUrl(toReturnPath(this.returnUrl()));
+          } else {
+            this.router.navigate(['/login'], { queryParamsHandling: 'preserve' });
+          }
+        },
         error: (error: unknown) => this.error.set(toApiError(error)),
       });
   }

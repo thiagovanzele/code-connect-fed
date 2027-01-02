@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 
@@ -10,6 +10,7 @@ import { SocialLogin } from '../../components/social-login/social-login';
 import { AuthBanner } from '../../models/auth-banner';
 import { LoginCredentials } from '../../models/login-credentials';
 import { AuthService } from '../../services/auth-service';
+import { toReturnPath } from '../../services/return-url';
 
 @Component({
   selector: 'app-login-page',
@@ -19,6 +20,9 @@ import { AuthService } from '../../services/auth-service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginPage {
+  /** Query param com a tela que pediu o login. */
+  readonly returnUrl = input<string>();
+
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
 
@@ -40,7 +44,7 @@ export class LoginPage {
       .login(credentials)
       .pipe(finalize(() => this.pending.set(false)))
       .subscribe({
-        next: () => this.router.navigateByUrl('/home'),
+        next: () => this.router.navigateByUrl(toReturnPath(this.returnUrl())),
         error: (error: unknown) => this.error.set(toApiError(error)),
       });
   }

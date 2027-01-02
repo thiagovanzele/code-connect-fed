@@ -1,0 +1,72 @@
+:host {
+  display: block;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.preview,
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.preview {
+  gap: 16px;
+}
+
+.frame {
+  padding: 24px 16px;
+  border-radius: 8px;
+  background: var(--color-field);
+}
+
+app-thumbnail {
+  height: 320px;
+  border-radius: 8px;
+  box-shadow: 0 16px 24px #0000003d;
+}
+
+h1 {
+  font-size: 1.625rem;
+  font-weight: 600;
+}
+
+.code {
+  font-family: 'Roboto Mono', monospace;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.actions button {
+  flex: 1;
+  width: auto;
+  min-width: 140px;
+}
+
+@media (min-width: 640px) {
+  :host {
+    padding: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  form {
+    display: grid;
+    grid-template-columns: minmax(0, 486px) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+  }
+}

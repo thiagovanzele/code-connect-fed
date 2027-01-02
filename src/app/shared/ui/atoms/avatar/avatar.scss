@@ -1,0 +1,12 @@
+:host {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-text);
+  color: var(--color-on-field);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}

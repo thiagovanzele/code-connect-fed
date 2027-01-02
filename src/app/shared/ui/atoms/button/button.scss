@@ -15,6 +15,12 @@
   cursor: pointer;
 }
 
+:host(.outline) {
+  border: 1px solid var(--color-accent);
+  background: transparent;
+  color: var(--color-accent);
+}
+
 :host(:hover:not(:disabled)) {
   filter: brightness(1.08);
 }

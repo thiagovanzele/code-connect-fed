@@ -1,0 +1,33 @@
+<app-posts-layout>
+  @if (post(); as item) {
+    <div class="content">
+      <app-post-card
+        variant="details"
+        [post]="item"
+        (liked)="like(item)"
+        (shared)="share(item)"
+        (commented)="focusComments()"
+      />
+      @if (item.code) {
+        <app-code-block [code]="item.code" />
+      }
+      @if (commentError(); as message) {
+        <app-alert>{{ message }}</app-alert>
+      }
+      <app-comment-section
+        [comments]="comments()"
+        [authenticated]="sessionStore.isAuthenticated()"
+        [returnUrl]="router.url"
+        (submitted)="comment(item.id, $event)"
+      />
+    </div>
+  } @else if (failure() === 'not-found') {
+    <p role="status">Post não encontrado.</p>
+    <a appTextLink variant="accent" routerLink="/feed">Voltar ao feed</a>
+  } @else if (failure()) {
+    <app-alert>Não foi possível carregar o post.</app-alert>
+    <button appButton variant="outline" type="button" (click)="retry()">Tentar novamente</button>
+  } @else {
+    <p role="status">Carregando...</p>
+  }
+</app-posts-layout>

@@ -1,0 +1,10 @@
+<app-icon name="search" />
+<input
+  #field
+  type="search"
+  [value]="value()"
+  [placeholder]="placeholder()"
+  [attr.aria-label]="placeholder()"
+  (input)="termChange.emit(field.value)"
+  (keydown.enter)="submitted.emit(field.value)"
+/>

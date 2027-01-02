@@ -1,0 +1,26 @@
+<input
+  appInput
+  [id]="inputId()"
+  [value]="draft()"
+  [attr.maxlength]="maxLength()"
+  [placeholder]="full() ? 'Máximo de ' + max() + ' tags' : 'Enter ou vírgula para adicionar'"
+  (input)="type($event)"
+  (keydown.enter)="confirm($event)"
+/>
+@if (tags().length) {
+  <ul>
+    @for (tag of tags(); track tag) {
+      <li>
+        <button
+          appTag
+          selected
+          type="button"
+          [attr.aria-label]="'Remover ' + tag"
+          (click)="remove(tag)"
+        >
+          {{ tag }}
+        </button>
+      </li>
+    }
+  </ul>
+}

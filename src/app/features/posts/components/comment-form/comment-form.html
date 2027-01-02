@@ -1,0 +1,14 @@
+<form novalidate (submit)="submit($event)">
+  @let error = controlError(content, messages);
+  <app-form-field [label]="label()" [fieldId]="fieldId()" [error]="error">
+    <textarea
+      appInput
+      rows="2"
+      [id]="fieldId()"
+      [formControl]="content"
+      [invalid]="!!error"
+      [attr.aria-describedby]="error ? fieldId() + '-error' : null"
+    ></textarea>
+  </app-form-field>
+  <button appButton type="submit" [disabled]="pending()">Enviar</button>
+</form>

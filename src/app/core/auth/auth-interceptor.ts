@@ -21,7 +21,9 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
       error: (error: unknown) => {
         if (error instanceof HttpErrorResponse && error.status === 401) {
           sessionStore.clear();
-          router.navigateByUrl('/login');
+          if (!router.url.startsWith('/login')) {
+            router.navigate(['/login'], { queryParams: { returnUrl: router.url } });
+          }
         }
       },
     }),
