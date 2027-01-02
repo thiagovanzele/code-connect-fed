@@ -4,7 +4,11 @@
   <ng-content select="[formOptions]" />
 </div>
 
-<button appButton type="submit">
+@if (error(); as message) {
+  <app-alert>{{ message }}</app-alert>
+}
+
+<button appButton type="submit" [disabled]="pending()">
   {{ submitLabel() }}
   <app-icon name="arrow-forward" />
 </button>

@@ -1,14 +1,23 @@
-<form appAuthForm submitLabel="Login" [formGroup]="form" (ngSubmit)="submit()" novalidate>
-  @let identifierError = controlError(form.controls.identifier, messages.identifier);
-  <app-form-field label="Email ou usuário" fieldId="identifier" [error]="identifierError">
+<form
+  appAuthForm
+  submitLabel="Login"
+  [pending]="pending()"
+  [error]="error()?.message ?? null"
+  [formGroup]="form"
+  (ngSubmit)="submit()"
+  novalidate
+>
+  @let emailError = controlError(form.controls.email, messages.email);
+  <app-form-field label="Email" fieldId="email" [error]="emailError">
     <input
       appInput
-      id="identifier"
-      formControlName="identifier"
+      id="email"
+      type="email"
+      formControlName="email"
       autocomplete="username"
-      placeholder="usuario123"
-      [invalid]="!!identifierError"
-      [attr.aria-describedby]="identifierError ? 'identifier-error' : null"
+      placeholder="Digite seu email"
+      [invalid]="!!emailError"
+      [attr.aria-describedby]="emailError ? 'email-error' : null"
     />
   </app-form-field>
 

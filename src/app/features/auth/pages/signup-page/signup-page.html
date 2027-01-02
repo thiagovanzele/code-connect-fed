@@ -1,5 +1,5 @@
 <app-auth-layout title="Cadastro" subtitle="Olá! Preencha seus dados." [banner]="banner">
-  <app-signup-form (submitted)="signup($event)" />
+  <app-signup-form [pending]="pending()" [error]="error()" (submitted)="signup($event)" />
   <app-social-login dividerText="ou entre com outras contas" />
   <app-auth-redirect
     layout="inline"

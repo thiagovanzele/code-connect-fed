@@ -1,0 +1,23 @@
+:host {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 16px;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 480px;
+  padding: 32px;
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+
+h1 {
+  font-size: 1.625rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}

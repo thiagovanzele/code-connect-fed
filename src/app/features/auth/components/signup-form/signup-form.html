@@ -1,4 +1,12 @@
-<form appAuthForm submitLabel="Cadastrar" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+<form
+  appAuthForm
+  submitLabel="Cadastrar"
+  [pending]="pending()"
+  [error]="error()?.message ?? null"
+  [formGroup]="form"
+  (ngSubmit)="submit()"
+  novalidate
+>
   @let nameError = controlError(form.controls.name, messages.name);
   <app-form-field label="Nome" fieldId="name" [error]="nameError">
     <input

@@ -1,7 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, output } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
+import { applyServerErrors } from '../../../../shared/forms/apply-server-errors';
 import { controlError } from '../../../../shared/forms/control-error';
+import { ApiError } from '../../../../shared/http/api-error';
 import { Checkbox } from '../../../../shared/ui/atoms/checkbox/checkbox';
 import { Input } from '../../../../shared/ui/atoms/input/input';
 import { TextLink } from '../../../../shared/ui/atoms/text-link/text-link';
@@ -17,23 +19,26 @@ import { AuthForm } from '../auth-form/auth-form';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginForm {
+  readonly pending = input(false);
+  readonly error = input<ApiError | null>(null);
   readonly submitted = output<LoginCredentials>();
 
   protected readonly controlError = controlError;
 
   protected readonly messages = {
-    identifier: {
-      required: 'Informe seu email ou usuário.',
-      pattern: 'Informe seu email ou usuário.',
-    },
+    email: { required: 'Informe seu email.', email: 'Informe um email válido.' },
     password: { required: 'Informe sua senha.' },
   };
 
   protected readonly form = inject(NonNullableFormBuilder).group({
-    identifier: ['', [Validators.required, Validators.pattern(/\S/)]],
+    email: ['', [Validators.required, Validators.email]],
     password: ['', Validators.required],
     rememberMe: [false],
   });
+
+  constructor() {
+    effect(() => applyServerErrors(this.form, this.error()?.fields ?? {}));
+  }
 
   protected submit(): void {
     if (this.form.invalid) {

@@ -1,11 +1,15 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { finalize } from 'rxjs';
 
+import { ApiError, toApiError } from '../../../../shared/http/api-error';
 import { AuthLayout } from '../../components/auth-layout/auth-layout';
 import { AuthRedirect } from '../../components/auth-redirect/auth-redirect';
 import { LoginForm } from '../../components/login-form/login-form';
 import { SocialLogin } from '../../components/social-login/social-login';
 import { AuthBanner } from '../../models/auth-banner';
 import { LoginCredentials } from '../../models/login-credentials';
+import { AuthService } from '../../services/auth-service';
 
 @Component({
   selector: 'app-login-page',
@@ -15,6 +19,12 @@ import { LoginCredentials } from '../../models/login-credentials';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginPage {
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
+
+  protected readonly pending = signal(false);
+  protected readonly error = signal<ApiError | null>(null);
+
   protected readonly banner: AuthBanner = {
     desktop: 'assets/login/banner-desktop.png',
     tablet: 'assets/login/banner-tablet.png',
@@ -22,7 +32,16 @@ export class LoginPage {
     alt: 'CodeConnect: pessoa programando diante de telas conectadas',
   };
 
-  protected login(_credentials: LoginCredentials): void {
-    // TODO: enviar as credenciais à API quando o backend tiver o endpoint de autenticação.
+  protected login(credentials: LoginCredentials): void {
+    this.error.set(null);
+    this.pending.set(true);
+
+    this.authService
+      .login(credentials)
+      .pipe(finalize(() => this.pending.set(false)))
+      .subscribe({
+        next: () => this.router.navigateByUrl('/home'),
+        error: (error: unknown) => this.error.set(toApiError(error)),
+      });
   }
 }
