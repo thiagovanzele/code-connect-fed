@@ -38,19 +38,24 @@ npx ng generate component features/<feature>/components/<nome> --skip-tests
 
 Angular 21 com componentes standalone, sem NgModules e sem `zone.js` (zoneless: o estado que afeta o template deve estar em signals). Estilos em SCSS. Arquivos e classes não usam o sufixo `Component` (`app.ts` exporta `App`).
 
-O projeto ainda está no esqueleto do Angular CLI: `app.html` é o placeholder gerado e `app.routes.ts` está vazio. A estrutura abaixo é a convenção a seguir conforme o código for criado:
+Estrutura de pastas:
 
 ```
 src/app/
-  core/               # singletons da aplicação: interceptors, guards, layout raiz
-  shared/ui/          # componentes genéricos, sem conhecimento de domínio
-  features/<feature>/ # uma slice: páginas, componentes, serviços, modelos e <feature>.routes.ts
+  core/                # singletons da aplicação: interceptors, guards, layout raiz
+  shared/ui/atoms/     # elementos básicos, sem conhecimento de domínio
+  shared/ui/molecules/ # combinações de átomos, também sem domínio
+  features/<feature>/  # uma slice: páginas, componentes, serviços, modelos e <feature>.routes.ts
 ```
 
 - Cada feature é carregada sob demanda a partir de `app.routes.ts` (`loadChildren` / `loadComponent`).
 - Uma feature não importa de outra. O que duas features precisam sobe para `shared/` (ou `core/`, se for um singleton).
 - `shared/ui` recebe dados por `input()`, avisa por `output()` e aceita conteúdo por `<ng-content>`. Não injeta serviços de feature nem faz HTTP.
 - Componentes de página, dentro da feature, buscam os dados e compõem os componentes menores.
+- Atomic design: átomos e moléculas ficam em `shared/ui`; organismos e templates de domínio, em `features/<feature>/components`; páginas, em `features/<feature>/pages`.
+- Átomos sobre elementos nativos usam seletor de atributo (`input[appInput]`, `button[appButton]`).
+- Cores vêm das variáveis CSS definidas em `src/styles.scss`.
+- Arquivos estáticos de `src/assets` são servidos em `/assets`.
 - Antes de criar um componente, procure em `shared/ui` um que possa ser reutilizado ou generalizado.
 
 ## Contexto do repositório
