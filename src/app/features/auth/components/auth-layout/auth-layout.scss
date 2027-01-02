@@ -2,11 +2,11 @@
   display: grid;
   place-items: center;
   min-height: 100dvh;
-  padding: 24px 16px;
+  padding: 56px 16px;
   overflow: hidden;
   background:
-    url('/assets/login/symbol.svg') no-repeat calc(50% - 615px) calc(50% - 349px),
-    url('/assets/login/symbol.svg') no-repeat calc(50% + 615px) calc(50% + 468px),
+    url('/assets/login/symbol.svg') no-repeat 0 0 / 76px auto,
+    url('/assets/login/symbol.svg') no-repeat 100% 100% / 77px auto,
     var(--color-background);
 }
 
@@ -16,9 +16,10 @@ main {
   gap: 32px;
   width: 100%;
   max-width: 560px;
-  padding: 24px;
-  border-radius: 32px;
+  padding: 32px 16px;
+  border-radius: 16px;
   background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-background);
 }
 
 img {
@@ -29,28 +30,66 @@ img {
 
 section {
   width: 100%;
-  max-width: 318px;
   margin-inline: auto;
+  padding-inline: var(--auth-content-inset, 0px);
 }
 
 h1 {
   margin-bottom: 24px;
-  font-size: 1.9375rem;
+  font-size: 1.625rem;
   font-weight: 600;
 }
 
 p {
-  margin-bottom: 40px;
+  margin-bottom: var(--auth-header-gap, 32px);
   font-size: 1.375rem;
 }
 
+@media (min-width: 640px) {
+  :host {
+    padding: 80px 60px;
+    background:
+      url('/assets/login/symbol.svg') no-repeat 0 0 / 285px auto,
+      url('/assets/login/symbol.svg') no-repeat 100% calc(100% - 56px) / 288px auto,
+      var(--color-background);
+  }
+
+  main {
+    max-width: 648px;
+    padding: 56px 60px;
+    border-radius: 32px;
+  }
+
+  img {
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  section {
+    max-width: 479px;
+  }
+}
+
 @media (min-width: 1024px) {
+  :host {
+    padding: 24px 14px;
+    background:
+      url('/assets/login/symbol.svg') no-repeat calc(50% - 615px) calc(50% - 353px),
+      url('/assets/login/symbol.svg') no-repeat calc(50% + 615px) calc(50% + 467px),
+      var(--color-background);
+  }
+
   main {
     display: grid;
-    grid-template-columns: 407px 318px;
+    grid-template-columns: 407px 346px;
     align-items: start;
-    column-gap: 69px;
+    column-gap: 55px;
     max-width: 996px;
-    padding: 56px 124px 48px 78px;
+    padding: 56px 110px 56px 78px;
+  }
+
+  h1 {
+    font-size: 1.9375rem;
   }
 }

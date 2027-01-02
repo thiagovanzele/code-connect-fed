@@ -1,15 +1,17 @@
 :host {
   display: block;
+  margin-block: 32px 24px;
 }
 
+/* O divisor ocupa a coluna inteira, mesmo quando a página recua o conteúdo. */
 app-divider {
-  margin-inline: -14px;
+  margin-inline: calc(-1 * var(--auth-content-inset, 0px));
 }
 
 div {
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  gap: 14px;
+  align-items: center;
+  gap: 24px;
   margin-top: 8px;
 }

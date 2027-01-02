@@ -1,3 +1,9 @@
-app-social-login {
-  margin-block: 33px 24px;
+app-auth-layout {
+  --auth-header-gap: 40px;
+}
+
+@media (min-width: 1024px) {
+  app-auth-layout {
+    --auth-content-inset: 14px;
+  }
 }

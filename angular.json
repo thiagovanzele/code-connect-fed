@@ -27,6 +27,12 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/assets",
+                "output": "assets",
+                "ignore": ["login/login.png", "login/banner.png"]
               }
             ],
             "styles": [

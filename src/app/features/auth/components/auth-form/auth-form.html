@@ -1,0 +1,10 @@
+<ng-content />
+
+<div>
+  <ng-content select="[formOptions]" />
+</div>
+
+<button appButton type="submit">
+  {{ submitLabel() }}
+  <app-icon name="arrow-forward" />
+</button>

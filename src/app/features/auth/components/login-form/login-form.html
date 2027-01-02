@@ -1,5 +1,5 @@
-<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-  @let identifierError = errorFor(form.controls.identifier, 'Informe seu email ou usuário.');
+<form appAuthForm submitLabel="Login" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  @let identifierError = controlError(form.controls.identifier, messages.identifier);
   <app-form-field label="Email ou usuário" fieldId="identifier" [error]="identifierError">
     <input
       appInput
@@ -12,7 +12,7 @@
     />
   </app-form-field>
 
-  @let passwordError = errorFor(form.controls.password, 'Informe sua senha.');
+  @let passwordError = controlError(form.controls.password, messages.password);
   <app-form-field label="Senha" fieldId="password" [error]="passwordError">
     <input
       appInput
@@ -26,15 +26,8 @@
     />
   </app-form-field>
 
-  <div class="options">
-    <app-checkbox-field label="Lembrar-me">
-      <input appCheckbox type="checkbox" formControlName="rememberMe" />
-    </app-checkbox-field>
-    <button appTextLink type="button">Esqueci a senha</button>
-  </div>
-
-  <button appButton type="submit">
-    Login
-    <app-icon name="arrow-forward" />
-  </button>
+  <app-checkbox-field formOptions label="Lembrar-me">
+    <input appCheckbox type="checkbox" formControlName="rememberMe" />
+  </app-checkbox-field>
+  <button formOptions appTextLink type="button">Esqueci a senha</button>
 </form>

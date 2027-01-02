@@ -1,7 +1,31 @@
 :host {
   display: flex;
   flex-direction: column;
+}
+
+:host(.stacked) {
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   font-size: 0.9375rem;
+}
+
+:host(.inline) {
+  align-items: flex-start;
+  font-size: 1.125rem;
+}
+
+a {
+  min-height: 36px;
+}
+
+app-icon {
+  font-size: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  :host(.inline) {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
 }

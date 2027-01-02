@@ -1,18 +1,18 @@
-form {
+:host {
   display: flex;
   flex-direction: column;
-  gap: 17px;
+  gap: 16px;
 }
 
-.options {
+div {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-top: -9px;
+  margin-top: -8px;
 }
 
-button[appButton] {
+button {
   margin-top: 16px;
 }
